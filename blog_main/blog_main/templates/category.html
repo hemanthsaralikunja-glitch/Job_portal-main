@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ category.category_name }} | Pulse Blog{% endblock %}
+{% block content %}
+<section class="page-hero mb-5" style="background: linear-gradient(135deg, rgba(13,110,253,.85), rgba(13,110,253,.55)), url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; color: white; min-height: 350px;">
+  <div class="container h-100 d-flex align-items-center">
+    <div class="row w-100">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold">{{ category.category_name }}</h1>
+        <p class="lead">Explore a curated collection of articles related to {{ category.category_name }}. Find the stories that matter to you.</p>
+        <p class="mb-0">
+          <a class="btn btn-light btn-lg me-2" href="{% url 'home' %}">Back to Home</a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'all_blogs' %}">View All Blogs</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    {% if posts %}
+      {% for post in posts %}
+      <div class="card mb-4 post-card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title">{{ post.title }}</h3>
+          <p class="card-text text-body-secondary">{{ post.short_description|truncatechars:160 }}</p>
+          <p class="small text-muted mb-1">Published {{ post.created_at|date:"M d, Y" }}</p>
+          <a href="{{ post.get_absolute_url }}" class="stretched-link">Read more</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-secondary">No posts are published in this category yet.</div>
+    {% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="p-4 bg-body-tertiary rounded shadow-sm">
+      <h5>Category details</h5>
+      <p class="mb-0">This category collects posts related to {{ category.category_name }}. Explore the latest editorial stories in this topic.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

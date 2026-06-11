@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}All Blogs | Pulse Blog{% endblock %}
+{% block content %}
+<section class="page-hero mb-5" style="background: linear-gradient(135deg, rgba(13,110,253,.85), rgba(13,110,253,.55)), url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; color: white; min-height: 400px;">
+  <div class="container h-100 d-flex align-items-center">
+    <div class="row w-100">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold">Explore All Our Stories</h1>
+        <p class="lead">Discover in-depth articles, insights, and stories from our community. Browse through {{ total_blogs }} published blogs.</p>
+        <p>Find exactly what you're looking for using categories, or dive into our latest posts below.</p>
+        <p class="mb-0">
+          <a class="btn btn-light btn-lg me-2" href="{% url 'home' %}">Back to Home</a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'contact' %}">Get in Touch</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row">
+  <div class="col-lg-8">
+    <h2 class="mb-4">All Blog Posts</h2>
+    {% if posts %}
+    <div class="row g-4">
+      {% for post in posts %}
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm post-card">
+          {% if post.featured_image %}
+          <div style="height: 200px; overflow: hidden;">
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="card-img-top" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            {% if post.is_featured %}
+            <span class="featured-badge mb-2">Featured</span>
+            {% endif %}
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="text-muted small mb-2">
+              <span class="badge bg-info">{{ post.category.category_name }}</span>
+              <span class="ms-2">{{ post.created_at|date:"M d, Y" }}</span>
+            </p>
+            <p class="card-text text-body-secondary flex-grow-1">{{ post.short_description|truncatechars:140 }}</p>
+            <a class="btn btn-sm btn-primary" href="{{ post.get_absolute_url }}">Continue reading</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-secondary">
+      <strong>No published blogs yet.</strong> Check back soon or browse our categories for the latest updates.
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="p-4 mb-4 bg-body-tertiary rounded shadow-sm">
+      <h4>Popular Categories</h4>
+      <ul class="list-group list-group-flush">
+        {% for category in popular_categories %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <a class="text-decoration-none" href="{% url 'category_posts' category.id %}">{{ category.category_name }}</a>
+          <span class="badge bg-primary rounded-pill">{{ category.post_count }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-body-secondary">No categories available yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="p-4 bg-white rounded shadow-sm">
+      <h4>About This Blog</h4>
+      <p class="mb-0">Welcome to our blog collection! Here you'll find thoughtfully curated articles, expert insights, and stories that matter. Each post is carefully crafted to inform, inspire, and engage our community.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
